@@ -1,0 +1,19 @@
+[
+  {"type":"session.created","elapsedMilliseconds":0,"data":{"sessionID":"session-1","projectID":"project-2"}},
+  {"type":"session.execution.started","elapsedMilliseconds":29,"data":{"sessionID":"session-1"}},
+  {"type":"session.step.started","elapsedMilliseconds":1350,"data":{"sessionID":"session-1","assistantMessageID":"message-3","agent":"agent-4","model":{"id":"model-5","providerID":"provider-6"}}},
+  {"type":"session.step.ended","elapsedMilliseconds":1521,"data":{"sessionID":"session-1","assistantMessageID":"message-3","tokens":{"input":3,"output":13,"reasoning":0,"cache":{"read":0,"write":4350}}}},
+  {"type":"session.execution.succeeded","elapsedMilliseconds":1524,"data":{"sessionID":"session-1"}},
+  {"type":"session.execution.started","elapsedMilliseconds":4070,"data":{"sessionID":"session-1"}},
+  {"type":"session.step.started","elapsedMilliseconds":5243,"data":{"sessionID":"session-1","assistantMessageID":"message-7","agent":"agent-4","model":{"id":"model-5","providerID":"provider-6"}}},
+  {"type":"session.step.ended","elapsedMilliseconds":5425,"data":{"sessionID":"session-1","assistantMessageID":"message-7","tokens":{"input":3,"output":9,"reasoning":0,"cache":{"read":4350,"write":20}}}},
+  {"type":"session.execution.succeeded","elapsedMilliseconds":5431,"data":{"sessionID":"session-1"}},
+  {"type":"session.execution.started","elapsedMilliseconds":9975,"data":{"sessionID":"session-1"}},
+  {"type":"session.step.started","elapsedMilliseconds":11219,"data":{"sessionID":"session-1","assistantMessageID":"message-8","agent":"agent-4","model":{"id":"model-5","providerID":"provider-6"}}},
+  {"type":"session.step.ended","elapsedMilliseconds":11722,"data":{"sessionID":"session-1","assistantMessageID":"message-8","tokens":{"input":3,"output":5,"reasoning":0,"cache":{"read":4370,"write":21}}}},
+  {"type":"session.execution.succeeded","elapsedMilliseconds":11729,"data":{"sessionID":"session-1"}},
+  {"type":"session.execution.started","elapsedMilliseconds":17600,"data":{"sessionID":"session-1"}},
+  {"type":"session.step.started","elapsedMilliseconds":18775,"data":{"sessionID":"session-1","assistantMessageID":"message-9","agent":"agent-4","model":{"id":"model-5","providerID":"provider-6"}}},
+  {"type":"session.step.ended","elapsedMilliseconds":18856,"data":{"sessionID":"session-1","assistantMessageID":"message-9","tokens":{"input":3,"output":9,"reasoning":0,"cache":{"read":4391,"write":12}}}},
+  {"type":"session.execution.succeeded","elapsedMilliseconds":18860,"data":{"sessionID":"session-1"}}
+]
