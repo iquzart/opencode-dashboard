@@ -81,3 +81,12 @@ This does not change OpenCode's data or configuration.
 Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. Tests replay real, sanitized step events and cover simulated transport, pagination, pending permissions, stats shape changes, and HTTP access controls. For a live acceptance check, open the running dashboard while using OpenCode normally with a subagent and a permission request; verify the child is nested and switches from waiting when OpenCode resolves the request. Check the period reconciliation text against the OpenCode stats API, and confirm `curl -i http://127.0.0.1:4747/api/dashboard` returns `401` and `curl -i -H 'Host: wrong' http://127.0.0.1:4747/login` returns `403`.
 
 For the screenshot review, capture the full page in Chrome DevTools (“Capture full size screenshot”) at a desktop viewport and compare it with `docs/mock.png`. Live counts, model legends, dates, and card heights depend on your actual history. Keep the screenshot local if it contains private session titles or IDs.
+
+## GitHub Actions
+
+- **CI** runs `make check` and a loopback HTTP smoke test on Apple Silicon macOS with Node 22.18 and Node 24. The smoke test uses an isolated home, no OpenCode credentials, and no LaunchAgent. Main-branch builds also upload `dist/web` as a short-lived artifact.
+- **Dependency audit** checks the lockfile for high-severity or worse npm advisories on dependency changes and weekly. **Workflow lint** validates Actions definitions with `actionlint`. Dependabot proposes weekly npm and Actions updates.
+- **CodeQL vulnerability scan** checks JavaScript/TypeScript and GitHub Actions workflows on pull requests to `main`, pushes to `main`, weekly, and on demand. Findings appear under **Security → Code scanning**. The workflow uses advanced setup: if CodeQL default setup is active, switch it off before using this workflow. Private repositories need GitHub Code Security enabled.
+- **Release bundle** publishes a tarball and SHA-256 checksum when a `vX.Y.Z` tag matching `package.json` is pushed from a commit on `main`. Extract the bundle and run `make start` with Node 22.18+ and an existing local OpenCode service; the web UI is already built. No workflow deploys the dashboard or publishes to npm.
+
+To run the HTTP smoke test locally, build first and run `bash scripts/smoke-test.sh`. Set `SMOKE_PORT` if port 14747 is in use.
