@@ -1,6 +1,6 @@
 makefile_dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: help install build start start-with-permission-approvals configure-auto-start typecheck lint test check
+.PHONY: help install build start start-with-permission-approvals configure-auto-start remove-auto-start typecheck lint test check
 
 help:
 	@printf '%s\n' \
@@ -10,6 +10,7 @@ help:
 		'  make start      Start the dashboard (build first; requires local OpenCode)' \
 		'  make start-with-permission-approvals  Start the dashboard with manual permission approvals enabled' \
 		'  make configure-auto-start  Set up the macOS login agent (build first; optional NODE_BIN=/absolute/path)' \
+		'  make remove-auto-start  Unload and remove the macOS login agent' \
 		'  make typecheck  Check TypeScript types' \
 		'  make lint       Run ESLint' \
 		'  make test       Run the test suite' \
@@ -29,6 +30,9 @@ start-with-permission-approvals:
 
 configure-auto-start:
 	@/bin/bash "$(makefile_dir)scripts/configure-auto-start.sh"
+
+remove-auto-start:
+	@/bin/bash "$(makefile_dir)scripts/remove-auto-start.sh"
 
 typecheck:
 	npm run typecheck
